@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>A private, offline password manager for Windows with browser autofill.</b><br>
-  Your passwords never leave your PC. No account, no cloud, no telemetry.
+  Your passwords never leave your PC. No account, no cloud, no telemetry.<br>
+  <a href="https://harshal.dev/localvault">harshal.dev/localvault</a>
 </p>
 
 <p align="center">
