@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalVault</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { height: 100%; }
+  .app { display: grid; grid-template-columns: 230px minmax(280px, 1fr) minmax(340px, 1.1fr); height: 100vh; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); overflow: auto; padding: 14px 10px; }
+  aside .brand { font-weight: 700; font-size: 16px; padding: 0 8px 12px; }
+  aside h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 8px 6px; display: flex; justify-content: space-between; align-items: center; }
+  aside h3 button { border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 16px; padding: 0 4px; }
+  .nav { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; text-align: left; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+  .nav:hover { background: var(--accent-soft); }
+  .nav.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav .n { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 400; }
+  .nav .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav.drop { outline: 2px dashed var(--accent); }
+  .nav .fa { display: none; gap: 2px; }
+  .nav:hover .fa { display: flex; } .nav:hover .n { display: none; }
+  .fa span { padding: 0 3px; border-radius: 4px; font-size: 12px; }
+  .fa span:hover { background: var(--panel); }
+  .listcol { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
+  .bar { display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  .bar input[type=search] { flex: 1 1 160px; }
+  .bar select { width: auto; }
+  .list { overflow: auto; flex: 1; padding: 6px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; cursor: pointer; user-select: none; }
+  .row:hover { background: var(--accent-soft); }
+  .row.sel { background: var(--accent-soft); outline: 1px solid var(--accent); }
+  .row .info { flex: 1; min-width: 0; }
+  .row .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .u { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .star { color: #f59e0b; }
+  .empty { color: var(--muted); padding: 30px 16px; text-align: center; }
+  .detail { overflow: auto; padding: 18px 22px; background: var(--bg); }
+  .detail h2 { margin: 0 0 4px; font-size: 18px; display: flex; gap: 10px; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .actions { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
+  .actions .sp { flex: 1; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 14px; }
+  .placeholder { color: var(--muted); text-align: center; margin-top: 30vh; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 50; }
+  .modal > div { background: var(--panel); border-radius: 14px; padding: 20px 22px; width: min(480px, 92vw); max-height: 90vh; overflow: auto; }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; }
+  .modal h3 { margin: 18px 0 4px; font-size: 14px; }
+  code { font-size: 12px; word-break: break-all; }
+  .strength { height: 4px; border-radius: 2px; margin-top: 4px; background: var(--line); overflow: hidden; }
+  .strength i { display: block; height: 100%; }
+  @media (max-width: 860px) { .app { grid-template-columns: 190px 1fr; } .detail { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="vault.js"></script>
+</body>
+</html>

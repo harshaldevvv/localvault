@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LocalVault</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 370px; min-height: 420px; }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 15px; margin: 0; flex: 1; }
+  section { padding: 10px 14px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 4px 0 8px; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 6px; }
+  .item .info { flex: 1; min-width: 0; }
+  .item .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .u { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gen { display: flex; gap: 6px; }
+  .gen input { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .empty { color: var(--muted); font-size: 13px; padding: 6px 2px; }
+  .done { text-align: center; padding: 80px 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
